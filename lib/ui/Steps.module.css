@@ -1,0 +1,68 @@
+.steps {
+  padding: clamp(56px, 8vw, 120px) var(--dhx-gutter) 0;
+}
+
+.steps > h2 {
+  margin-bottom: 32px;
+  font-size: clamp(36px, 4.6vw, 72px);
+}
+
+.steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card sticks a little lower than the one before, leaving its top edge showing. */
+.steps li {
+  position: sticky;
+  top: calc(var(--dhx-header) + 12px + var(--i) * 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  gap: 12px var(--dhx-gutter);
+  min-height: 300px;
+  margin-bottom: 16px;
+  padding: clamp(22px, 3vw, 44px);
+  border-radius: var(--dhx-radius);
+  background: var(--dhx-panel);
+}
+
+.steps li:nth-child(2) {
+  background: #06254a;
+}
+
+.steps li:nth-child(3) {
+  background: var(--dhx-accent);
+  color: #000;
+}
+
+.steps li span {
+  grid-row: 1 / -1;
+  font-size: clamp(72px, 13vw, 200px);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.steps h3 {
+  font-size: clamp(28px, 3.6vw, 56px);
+}
+
+.steps p {
+  align-self: start;
+  max-width: 26em;
+  opacity: 0.8;
+}
+
+@media (max-width: 760px) {
+  .steps li {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    min-height: 260px;
+  }
+
+  .steps li span {
+    grid-row: auto;
+  }
+}

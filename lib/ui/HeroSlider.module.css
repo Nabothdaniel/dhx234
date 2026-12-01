@@ -1,0 +1,254 @@
+.slider {
+  position: relative;
+  height: clamp(460px, calc(100svh - var(--dhx-header) - 60px), 780px);
+  margin: 0 var(--dhx-gutter);
+  overflow: hidden;
+  border-radius: var(--dhx-radius);
+  background: var(--dhx-panel);
+  touch-action: pan-y;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.slide[data-state='leaving'] {
+  z-index: 1;
+  visibility: visible;
+}
+
+.slide[data-state='active'] {
+  z-index: 2;
+  visibility: visible;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A soft shade behind the words keeps them readable on pale pictures. */
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 45%, rgb(0 0 0 / 0.38));
+  pointer-events: none;
+}
+
+.copy,
+.place {
+  z-index: 1;
+}
+
+.copy {
+  position: absolute;
+  top: 34%;
+  right: 4%;
+  left: 59%;
+}
+
+.copy h1,
+.copy h2 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.24em;
+  max-width: 11em;
+  font-size: clamp(36px, 4.8vw, 76px);
+}
+
+/* Each word rises out of its own window. The padding leaves room for letters such as "g". */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.1em;
+}
+
+.mask > span {
+  display: inline-block;
+}
+
+.cta {
+  margin-top: clamp(20px, 3vw, 40px);
+}
+
+.place {
+  position: absolute;
+  bottom: 28px;
+  left: 5%;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  right: 3%;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.dot span {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgb(255 255 255 / 0.4);
+}
+
+.dot span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.dot[aria-current='true'] span::after {
+  transform: scaleX(1);
+}
+
+.pause {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The bar's own animation is the slide timer, so it must run on the element that reports its end. */
+  .dot[aria-current='true'] span {
+    animation: timer var(--seconds) linear forwards;
+    background: linear-gradient(#fff, #fff) left / 0 100% no-repeat rgb(255 255 255 / 0.4);
+  }
+
+  .dot[aria-current='true'] span::after {
+    display: none;
+  }
+
+  .slider[data-paused='true'] .dot span {
+    animation-play-state: paused;
+  }
+
+  .slide[data-state='active'] .picture {
+    animation: wipe 1.2s var(--dhx-ease-wipe) both;
+  }
+
+  /* Both states share one animation, so the zoom carries on while the next picture covers it. */
+  .slide[data-state='active'] img,
+  .slide[data-state='leaving'] img {
+    animation: zoom calc(var(--seconds) + 2s) cubic-bezier(0.2, 0.6, 0.35, 1) both;
+  }
+
+  .slide[data-state='active'] .mask > span {
+    animation: word 1s var(--dhx-ease) both;
+    animation-delay: calc(0.5s + var(--i) * 70ms);
+  }
+
+  .slide[data-state='active'] .cta,
+  .slide[data-state='active'] .place {
+    animation: appear 0.8s var(--dhx-ease) 1.1s both;
+  }
+
+  .slide[data-state='leaving'] .copy,
+  .slide[data-state='leaving'] .place {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+}
+
+@keyframes timer {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(1.18);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes word {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (max-width: 760px) {
+  .slider {
+    height: 76svh;
+  }
+
+  /* On phones the words sit at the bottom, so the shade does too. */
+  .slide::after {
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
+  }
+
+  .copy {
+    top: auto;
+    bottom: 76px;
+    left: 6%;
+  }
+
+  .place {
+    bottom: 27px;
+    left: 6%;
+  }
+
+  .controls {
+    gap: 4px;
+  }
+
+  .dot {
+    width: 28px;
+  }
+}

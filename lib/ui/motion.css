@@ -1,0 +1,101 @@
+/*
+ * All movement lives here and is driven by two attributes:
+ *   data-enter    plays once when the element appears (page load, navigation, opening a drawer)
+ *   data-reveal   plays when the element is scrolled into view (needs <ScrollReveal />)
+ * Set --i on an element to delay it behind its neighbours.
+ * Visitors who ask their device for reduced motion get none of it.
+ */
+:root {
+  --dhx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dhx-ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+  --dhx-step: 90ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* On appear. "backwards" leaves no transform behind once the animation ends. */
+  [data-enter] {
+    animation: dhx-rise 0.9s var(--dhx-ease) backwards;
+    animation-delay: calc(var(--i, 0) * var(--dhx-step));
+  }
+
+  [data-enter='fade'] {
+    animation-name: dhx-fade;
+    animation-duration: 0.6s;
+  }
+
+  [data-enter='settle'] {
+    animation-name: dhx-settle;
+    animation-duration: 1.8s;
+  }
+
+  [data-enter='pop'] {
+    animation-name: dhx-pop;
+    animation-duration: 0.45s;
+  }
+
+  /* On scroll. Only elements that start below the screen are ever hidden. */
+  [data-reveal][data-motion='in'] {
+    transition:
+      opacity 0.7s ease,
+      transform 0.9s var(--dhx-ease);
+    transition-delay: calc(var(--i, 0) * var(--dhx-step));
+  }
+
+  [data-reveal][data-motion='wait'] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  [data-reveal='slide'][data-motion='wait'] {
+    transform: translateX(-48px);
+  }
+
+  /* A wipe clips the picture, not the watched element, so it can still be detected on screen. */
+  [data-reveal='wipe'][data-motion='wait'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-reveal='wipe'] > img {
+    clip-path: inset(0);
+  }
+
+  [data-reveal='wipe'][data-motion='wait'] > img {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.12);
+  }
+
+  [data-reveal='wipe'][data-motion='in'] > img {
+    transition:
+      clip-path 1.1s var(--dhx-ease-wipe),
+      transform 1.4s var(--dhx-ease),
+      scale 0.8s var(--dhx-ease);
+    transition-delay: calc(var(--i, 0) * var(--dhx-step));
+  }
+}
+
+@keyframes dhx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes dhx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dhx-settle {
+  from {
+    opacity: 0.35;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes dhx-pop {
+  50% {
+    transform: scale(1.5);
+  }
+}

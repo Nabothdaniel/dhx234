@@ -1,0 +1,238 @@
+/**
+ * The whole shop, uploaded statically. To change it:
+ *   1. put pictures (4:5, e.g. 1200x1500) in public/media/photos/products/
+ *   2. edit the lists below
+ *   3. run `npm run build` and upload out/
+ * Every product and price here is a placeholder, and the pictures are stock photos (see CREDITS.md).
+ */
+import type { Collection, Colour, Product } from '@dhx/commerce';
+
+export const COLLECTIONS: readonly Collection[] = [
+  { handle: 'new-arrivals', title: 'New Arrivals', tagline: 'The latest pieces, first.' },
+  { handle: 'tees', title: 'Tees', tagline: 'Everyday cotton, easy colour.' },
+  { handle: 'outerwear', title: 'Hoodies & Jackets', tagline: 'Layers for late nights.' },
+  { handle: 'denim', title: 'Denim', tagline: 'Jackets, jeans and shorts.' },
+  { handle: 'headwear', title: 'Headwear', tagline: 'Brims and caps.' },
+  { handle: 'accessories', title: 'Accessories', tagline: 'Bags and socks.' },
+];
+
+const SWATCH = {
+  Black: '#111111',
+  White: '#f4f4f1',
+  Ash: '#c9cacc',
+  Sand: '#cbb79c',
+  Tan: '#b98d5e',
+  Brown: '#6b4630',
+  Red: '#d51f1f',
+  Blue: '#3d5c86',
+  Green: '#4f7a4a',
+  Purple: '#6a5287',
+};
+
+/** The first picture is the card picture; a second one, if listed, shows on hover. */
+function colour(name: keyof typeof SWATCH, ...files: string[]): Colour {
+  return { name, swatch: SWATCH[name], images: files.map((file) => `/media/photos/products/${file}.webp`) };
+}
+
+const APPAREL = ['S', 'M', 'L', 'XL', '2XL'] as const;
+const WAIST = ['30', '32', '34', '36'] as const;
+const ONE = ['One size'] as const;
+
+export const PRODUCTS: readonly Product[] = [
+  {
+    handle: 'ringer-tee',
+    title: 'Ringer Tee',
+    price: 28000,
+    collections: ['new-arrivals', 'tees'],
+    colours: [colour('White', 'ringer-tee-white-1', 'ringer-tee-white-2'), colour('Red', 'ringer-tee-red-1')],
+    sizes: APPAREL,
+    description: 'Crew-neck tee with contrast trim and a chest pocket.',
+    addedAt: '2026-11-20',
+  },
+  {
+    handle: 'sand-hoodie',
+    title: 'Sand Hoodie',
+    price: 55000,
+    collections: ['new-arrivals', 'outerwear'],
+    colours: [colour('Sand', 'sand-hoodie-1')],
+    sizes: APPAREL,
+    description: 'Relaxed pullover hoodie with a deep hood.',
+    addedAt: '2026-11-18',
+  },
+  {
+    handle: 'denim-jacket',
+    title: 'Raw Edge Denim Jacket',
+    price: 62000,
+    collections: ['new-arrivals', 'denim', 'outerwear'],
+    colours: [colour('Blue', 'denim-jacket-1', 'denim-jacket-2')],
+    sizes: APPAREL,
+    description: 'Cropped denim jacket with a frayed hem.',
+    addedAt: '2026-11-15',
+  },
+  {
+    handle: 'leather-jacket',
+    title: 'Night Leather Jacket',
+    price: 90000,
+    collections: ['new-arrivals', 'outerwear'],
+    colours: [colour('Black', 'leather-jacket-1', 'leather-jacket-2')],
+    sizes: APPAREL,
+    description: 'Clean black jacket with a long, easy cut.',
+    addedAt: '2026-11-12',
+  },
+  {
+    handle: 'everyday-tee',
+    title: 'Everyday Tee',
+    price: 22000,
+    collections: ['tees'],
+    colours: [
+      colour('Blue', 'everyday-tee-blue'),
+      colour('Green', 'everyday-tee-green'),
+      colour('Purple', 'everyday-tee-purple'),
+      colour('Red', 'everyday-tee-red'),
+    ],
+    sizes: APPAREL,
+    description: 'The plain crew-neck tee, in four colours.',
+    addedAt: '2026-11-05',
+  },
+  {
+    handle: 'stripe-tee',
+    title: 'Stripe Tee',
+    price: 26000,
+    collections: ['tees'],
+    colours: [colour('Black', 'stripe-tee-1', 'stripe-tee-2')],
+    sizes: APPAREL,
+    description: 'Black and white stripes with a contrast collar.',
+    addedAt: '2026-10-30',
+  },
+  {
+    handle: 'sand-tee',
+    title: 'Sand Boxy Tee',
+    price: 26000,
+    collections: ['tees'],
+    colours: [colour('Sand', 'sand-tee-1')],
+    sizes: APPAREL,
+    description: 'Boxy tee in a soft sand shade.',
+    addedAt: '2026-10-22',
+    soldOut: true,
+  },
+  {
+    handle: 'marl-hoodie',
+    title: 'Heavyweight Marl Hoodie',
+    price: 52000,
+    collections: ['outerwear'],
+    colours: [colour('Ash', 'marl-hoodie-1', 'marl-hoodie-2')],
+    sizes: APPAREL,
+    description: 'Thick fleece pullover in ash marl.',
+    addedAt: '2026-10-18',
+  },
+  {
+    handle: 'bomber-jacket',
+    title: 'Bomber Jacket',
+    price: 70000,
+    collections: ['outerwear'],
+    colours: [colour('Black', 'bomber-jacket-1')],
+    sizes: APPAREL,
+    description: 'Zip-front bomber with ribbed cuffs.',
+    addedAt: '2026-10-14',
+  },
+  {
+    handle: 'trucker-jacket',
+    title: 'Cord Trucker Jacket',
+    price: 65000,
+    collections: ['outerwear'],
+    colours: [colour('Brown', 'trucker-jacket-1')],
+    sizes: APPAREL,
+    description: 'Button-front trucker jacket with chest pockets.',
+    addedAt: '2026-10-08',
+  },
+  {
+    handle: 'washed-jeans',
+    title: 'Washed Jeans',
+    price: 48000,
+    collections: ['new-arrivals', 'denim'],
+    colours: [colour('Blue', 'washed-denim-1', 'washed-denim-2')],
+    sizes: WAIST,
+    description: 'Washed denim jeans with a slim leg.',
+    addedAt: '2026-11-02',
+  },
+  {
+    handle: 'cutoff-shorts',
+    title: 'Cut-off Shorts',
+    price: 32000,
+    collections: ['denim'],
+    colours: [colour('Blue', 'cutoff-shorts-1')],
+    sizes: WAIST,
+    description: 'High-waisted denim shorts with a raw hem.',
+    addedAt: '2026-09-28',
+  },
+  {
+    handle: 'brim-hat',
+    title: 'Wide Brim Hat',
+    price: 24000,
+    collections: ['new-arrivals', 'headwear'],
+    colours: [colour('Brown', 'brim-hat-brown-1'), colour('Tan', 'brim-hat-tan-1')],
+    sizes: ONE,
+    description: 'Structured wide-brim hat.',
+    addedAt: '2026-11-08',
+  },
+  {
+    handle: 'baker-cap',
+    title: 'Baker Boy Cap',
+    price: 15000,
+    collections: ['headwear'],
+    colours: [colour('Black', 'baker-cap-1')],
+    sizes: ONE,
+    description: 'Soft crown cap with a short peak.',
+    addedAt: '2026-09-15',
+  },
+  {
+    handle: 'backpack',
+    title: 'City Backpack',
+    price: 45000,
+    collections: ['accessories'],
+    colours: [colour('Black', 'backpack-1', 'backpack-2')],
+    sizes: ONE,
+    description: 'Compact black backpack with a front pocket.',
+    addedAt: '2026-09-10',
+  },
+  {
+    handle: 'shoulder-bag',
+    title: 'Slouch Shoulder Bag',
+    price: 38000,
+    collections: ['accessories'],
+    colours: [colour('Black', 'shoulder-bag-1')],
+    sizes: ONE,
+    description: 'Roomy shoulder bag with a removable strap.',
+    addedAt: '2026-09-02',
+  },
+  {
+    handle: 'mini-bag',
+    title: 'Chain Mini Bag',
+    price: 34000,
+    collections: ['accessories'],
+    colours: [colour('Red', 'mini-bag-1')],
+    sizes: ONE,
+    description: 'Small crossbody bag on a chain strap.',
+    addedAt: '2026-08-28',
+  },
+  {
+    handle: 'satchel',
+    title: 'Buckle Satchel',
+    price: 42000,
+    collections: ['accessories'],
+    colours: [colour('Tan', 'satchel-1')],
+    sizes: ONE,
+    description: 'Satchel with a buckle flap and shoulder strap.',
+    addedAt: '2026-08-20',
+  },
+  {
+    handle: 'crew-socks',
+    title: 'Ankle Socks',
+    price: 6000,
+    collections: ['accessories'],
+    colours: [colour('White', 'socks-1', 'socks-2')],
+    sizes: ONE,
+    description: 'Cushioned white socks.',
+    addedAt: '2026-08-12',
+  },
+];

@@ -1,0 +1,164 @@
+.arrowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.arrowLink span {
+  transition: transform 0.2s;
+}
+
+.arrowLink:hover span {
+  transform: translate(2px, -2px);
+}
+
+.accent {
+  color: var(--dhx-accent);
+}
+
+.pill {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1px solid var(--dhx-fg);
+  border-radius: var(--dhx-radius);
+  text-transform: uppercase;
+  font-size: 13px;
+  transition: opacity 0.2s;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+.solid {
+  background: var(--dhx-fg);
+  color: var(--dhx-bg);
+}
+
+.yellow {
+  background: var(--dhx-accent);
+  border-color: var(--dhx-accent);
+  color: #000;
+}
+
+.drawer {
+  width: min(440px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--dhx-line);
+  background: var(--dhx-bg);
+  color: var(--dhx-fg);
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+/* Slides in and out. Older browsers simply open and close it without the movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer,
+  .drawer::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      translate 0.35s var(--dhx-ease),
+      overlay 0.35s allow-discrete,
+      display 0.35s allow-discrete;
+  }
+
+  .drawer {
+    translate: 100% 0;
+  }
+
+  .drawer[open],
+  .drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  .drawer[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .drawer[open],
+    .drawer[open]::backdrop {
+      opacity: 0;
+    }
+
+    .drawer[open] {
+      translate: 100% 0;
+    }
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--dhx-header);
+  padding: 0 var(--dhx-gutter);
+  border-bottom: 1px solid var(--dhx-line);
+}
+
+.drawerHead h2 {
+  font-size: 26px;
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 var(--dhx-gutter) var(--dhx-gutter);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--dhx-line);
+  border-radius: var(--dhx-radius);
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.stepper button:disabled {
+  opacity: 0.3;
+}
+
+.stepper output {
+  min-width: 28px;
+  text-align: center;
+}

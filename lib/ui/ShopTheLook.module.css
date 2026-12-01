@@ -1,0 +1,120 @@
+.look {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  align-items: center;
+  gap: 32px clamp(24px, 5vw, 80px);
+  padding: clamp(56px, 8vw, 120px) var(--dhx-gutter) 0;
+}
+
+/* Never taller than the screen, so every dot can be seen at once. */
+.photo {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc((100svh - var(--dhx-header) - 48px) * 5 / 6));
+  overflow: hidden;
+  border-radius: var(--dhx-radius);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+
+.pin {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+}
+
+/* A white dot with a ring that spreads outwards. */
+.pin::before,
+.pin::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.pin::after {
+  background: transparent;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.pin[aria-pressed='true']::before {
+  background: var(--dhx-accent);
+}
+
+.side h2 {
+  font-size: clamp(36px, 4.6vw, 72px);
+}
+
+.side > p {
+  margin-top: 16px;
+  color: var(--dhx-muted);
+}
+
+.side ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.side a {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px 10px 10px;
+  border: 1px solid var(--dhx-line);
+  border-radius: var(--dhx-radius);
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.side a.on {
+  border-color: var(--dhx-accent);
+  background: var(--dhx-panel);
+}
+
+.side a img {
+  width: 76px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.side small {
+  display: block;
+  margin-top: 4px;
+  color: var(--dhx-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pin::after {
+    animation: ping 1.8s ease-out infinite;
+  }
+
+  .side a {
+    transition:
+      border-color 0.25s,
+      background 0.25s;
+  }
+}
+
+@keyframes ping {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .look {
+    grid-template-columns: 1fr;
+  }
+}

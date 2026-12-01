@@ -1,0 +1,31 @@
+.search {
+  display: grid;
+  gap: 12px;
+  padding: clamp(32px, 5vw, 72px) var(--dhx-gutter) 32px;
+}
+
+.search label {
+  color: var(--dhx-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.search input {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--dhx-line);
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(28px, 5vw, 64px);
+  font-weight: 300;
+}
+
+.search input:focus {
+  border-color: var(--dhx-accent);
+}
+
+.search p {
+  color: var(--dhx-muted);
+  font-size: 13px;
+}

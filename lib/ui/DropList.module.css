@@ -1,0 +1,146 @@
+.drops {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px var(--dhx-gutter);
+  padding: clamp(56px, 8vw, 120px) var(--dhx-gutter) 0;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.aside h2 {
+  font-size: clamp(36px, 4.6vw, 72px);
+}
+
+.preview {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--dhx-radius);
+}
+
+.preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0 0 0);
+}
+
+.preview .shown {
+  z-index: 1;
+  clip-path: inset(0);
+}
+
+.drops li {
+  border-bottom: 1px solid var(--dhx-line);
+}
+
+.drops a {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 14em) 1.5em;
+  align-items: center;
+  gap: 16px;
+  padding: 34px 0;
+}
+
+/* The small pictures are for phones, where there is nothing to point at. */
+.drops a img {
+  display: none;
+}
+
+.drops span {
+  font-size: clamp(22px, 2.6vw, 40px);
+  font-weight: 300;
+}
+
+.drops small {
+  color: var(--dhx-muted);
+  font-size: 12px;
+}
+
+.drops b {
+  justify-self: end;
+  font-weight: 300;
+}
+
+.drops a:hover span,
+.drops a:hover b {
+  color: var(--dhx-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview img {
+    transform: scale(1.15);
+    transition:
+      clip-path 0.7s var(--dhx-ease-wipe),
+      transform 1s var(--dhx-ease);
+  }
+
+  .preview .shown {
+    transform: none;
+  }
+
+  .drops span,
+  .drops b {
+    transition:
+      color 0.25s,
+      translate 0.35s var(--dhx-ease);
+  }
+
+  .drops a:hover span {
+    translate: 12px 0;
+  }
+
+  .drops a:hover b {
+    translate: 4px -4px;
+  }
+}
+
+@media (max-width: 760px) {
+  .drops {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    display: none;
+  }
+
+  .drops a {
+    grid-template-columns: 64px 1fr 1.2em;
+    grid-template-areas:
+      'picture name arrow'
+      'picture note arrow';
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 14px 0;
+  }
+
+  .drops a img {
+    display: block;
+    grid-area: picture;
+    width: 64px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--dhx-radius);
+  }
+
+  .drops span {
+    grid-area: name;
+    align-self: end;
+  }
+
+  .drops small {
+    grid-area: note;
+    align-self: start;
+  }
+
+  .drops b {
+    grid-area: arrow;
+  }
+}

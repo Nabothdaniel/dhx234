@@ -1,0 +1,71 @@
+.viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--dhx-gutter);
+  scrollbar-width: none;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  padding: 0 var(--dhx-gutter);
+}
+
+.track > li {
+  width: clamp(220px, 42svh, 400px);
+  scroll-snap-align: start;
+}
+
+.bar {
+  display: none;
+}
+
+/* Pinned: the section is taller by the sideways distance, and the stage sticks while it passes. */
+.rail[data-pinned] {
+  height: calc(100svh - var(--dhx-header) + var(--travel));
+  margin-top: clamp(40px, 6vw, 90px);
+}
+
+.rail[data-pinned] .stage {
+  position: sticky;
+  top: var(--dhx-header);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100svh - var(--dhx-header));
+}
+
+.rail[data-pinned] .stage > div:first-child {
+  padding-top: 0;
+}
+
+.rail[data-pinned] .viewport {
+  overflow: clip;
+}
+
+.rail[data-pinned] .track {
+  translate: calc(var(--progress, 0) * var(--travel) * -1) 0;
+}
+
+.rail[data-pinned] .bar {
+  display: block;
+  height: 2px;
+  margin: 24px var(--dhx-gutter) 0;
+  background: var(--dhx-line);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--dhx-accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+@media (max-width: 760px) {
+  .track > li {
+    width: 68vw;
+  }
+}

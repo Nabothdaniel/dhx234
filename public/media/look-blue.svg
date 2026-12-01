@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 800" width="700" height="800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b3f86"/><stop offset="1" stop-color="#06234d"/></linearGradient></defs><rect width="700" height="800" fill="url(#g)"/><circle cx="350" cy="300" r="250" fill="#1668c4" opacity="0.75"/><g transform="translate(350 150) scale(1.15)">
+<path d="M-70 330 L-12 330 L-18 640 L-82 640 Z M12 330 L70 330 L82 640 L18 640 Z" fill="#17110d"/>
+<path d="M-92 638 L-14 638 L-14 668 L-108 668 Z M14 638 L92 638 L108 668 L14 668 Z" fill="#0c0c0c"/>
+<rect x="-18" y="62" width="36" height="52" fill="#3a2418"/>
+<ellipse cx="0" cy="26" rx="45" ry="56" fill="#3a2418"/>
+<path d="M-48 20 Q-52 -52 0 -48 Q54 -50 48 22 Q30 -14 0 -12 Q-30 -14 -48 20 Z" fill="#100b09"/>
+<path d="M-40 92 L0 122 L40 92 L112 128 L142 372 L94 384 L72 222 L82 362 L-82 362 L-72 222 L-94 384 L-142 372 L-112 128 Z" fill="#6d4424"/></g><text x="24" y="40" font-family="Arial" font-size="18" fill="#fff" opacity="0.5">SAMPLE IMAGE</text></svg>

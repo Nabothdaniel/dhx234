@@ -1,0 +1,250 @@
+/* Statement */
+.statement {
+  display: grid;
+  overflow-x: clip; /* the portrait is slightly enlarged while it waits to wipe in */
+  grid-template-columns: 6fr 6fr 5fr;
+  grid-template-areas:
+    'title title pill'
+    'title title .'
+    'body portrait tag'
+    'cta portrait card';
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 14px;
+  padding: clamp(48px, 6vw, 88px) var(--dhx-gutter) 0;
+}
+
+.statementTitle {
+  grid-area: title;
+  max-width: 7.5em;
+  font-size: clamp(42px, 6vw, 92px);
+}
+
+.statementPill {
+  grid-area: pill;
+  justify-self: end;
+}
+
+.body {
+  grid-area: body;
+  align-self: center;
+  max-width: 17em;
+  color: var(--dhx-muted);
+}
+
+.portrait {
+  position: relative;
+  grid-area: portrait;
+  margin-top: 24px;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: var(--dhx-radius);
+}
+
+.portrait span {
+  position: absolute;
+  z-index: 1; /* stays above the picture while it animates */
+  top: 16%;
+  right: calc(100% - 0.6em);
+  color: var(--dhx-accent);
+  font-size: clamp(68px, 9vw, 140px);
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hashtag {
+  grid-area: tag;
+  justify-self: end;
+  align-self: start;
+  margin-top: 24px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.card {
+  grid-area: card;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  gap: 40px 12px;
+  padding: 22px;
+  border-radius: var(--dhx-radius);
+  background: var(--dhx-panel);
+}
+
+.card img {
+  width: 56px;
+}
+
+.card h3 {
+  grid-column: 1 / -1;
+  max-width: 7em;
+  font-size: clamp(28px, 2.8vw, 44px);
+}
+
+.statementCta {
+  grid-area: cta;
+  align-self: end;
+}
+
+/* Looks */
+.looks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: clamp(48px, 7vw, 100px) var(--dhx-gutter) 0;
+}
+
+.frame {
+  overflow: hidden;
+  border-radius: var(--dhx-radius);
+}
+
+.looks img {
+  width: 100%;
+  aspect-ratio: 7 / 8;
+  object-fit: cover;
+}
+
+.looks figcaption {
+  padding-top: 8px;
+  color: var(--dhx-muted);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* "scale" is separate from "transform", so hover zoom and the scroll wipe do not fight. */
+  .looks img,
+  .poster img {
+    transition: scale 0.8s var(--dhx-ease);
+  }
+
+  .looks a:hover img,
+  .poster:hover img {
+    scale: 1.05;
+  }
+}
+
+/* Campaign */
+.campaign {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 8px;
+  padding: clamp(48px, 7vw, 100px) var(--dhx-gutter) 0;
+}
+
+.poster {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: var(--dhx-radius);
+}
+
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster a {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+}
+
+.poster > span {
+  position: absolute;
+  right: 18px;
+  bottom: 4px;
+  font-size: clamp(52px, 6vw, 92px);
+  font-weight: 200;
+}
+
+.blue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: var(--dhx-radius);
+  background: #06254a;
+}
+
+.blue h2 {
+  font-size: clamp(36px, 4.4vw, 68px);
+}
+
+.blue p {
+  max-width: 20em;
+  margin-top: auto;
+  opacity: 0.75;
+}
+
+/* Heading */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(56px, 8vw, 110px) var(--dhx-gutter) 24px;
+}
+
+.heading h2 {
+  font-size: clamp(34px, 4.6vw, 72px);
+}
+
+/* Closing */
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin: clamp(56px, 8vw, 120px) var(--dhx-gutter) 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--dhx-line);
+}
+
+.closing p {
+  color: var(--dhx-muted);
+  font-size: 12px;
+}
+
+.closing h2 {
+  max-width: 14em;
+  font-size: clamp(38px, 6vw, 96px);
+}
+
+@media (max-width: 760px) {
+  .statement {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'pill' 'title' 'body' 'tag' 'portrait' 'card' 'cta';
+    grid-template-rows: none;
+    row-gap: 18px;
+  }
+
+  .statementPill,
+  .hashtag {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .portrait {
+    margin: 0 0 0 18%;
+  }
+
+  .campaign {
+    grid-template-columns: 1fr;
+  }
+
+  .blue {
+    min-height: 320px;
+  }
+}

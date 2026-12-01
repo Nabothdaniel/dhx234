@@ -1,0 +1,165 @@
+.intro {
+  padding: clamp(32px, 5vw, 72px) var(--dhx-gutter) 28px;
+}
+
+.intro h1 {
+  font-size: clamp(44px, 7vw, 108px);
+}
+
+.intro p {
+  margin-top: 12px;
+  color: var(--dhx-muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px var(--dhx-gutter);
+  scrollbar-width: none;
+}
+
+.tabs a {
+  flex: none;
+  padding: 7px 16px;
+  border: 1px solid var(--dhx-line);
+  border-radius: 999px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.tabs a[aria-current='page'] {
+  border-color: var(--dhx-accent);
+  color: var(--dhx-accent);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 20px var(--dhx-gutter);
+  padding: 8px 0;
+  border-block: 1px solid var(--dhx-line);
+  font-size: 13px;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.select span {
+  color: var(--dhx-muted);
+}
+
+.select select {
+  min-height: 36px;
+  border: 0;
+  background: var(--dhx-bg);
+}
+
+.price {
+  position: relative;
+}
+
+.price summary {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.price div {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  display: grid;
+  gap: 10px;
+  width: 220px;
+  padding: 14px;
+  border: 1px solid var(--dhx-line);
+  border-radius: var(--dhx-radius);
+  background: var(--dhx-panel);
+}
+
+.price label {
+  display: grid;
+  gap: 4px;
+}
+
+.price input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--dhx-line);
+  border-radius: var(--dhx-radius);
+  background: var(--dhx-bg);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--dhx-muted);
+}
+
+.density {
+  display: flex;
+}
+
+.density button {
+  display: grid;
+  grid-template-columns: repeat(2, 5px);
+  gap: 2px;
+  place-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--dhx-radius);
+}
+
+.density .small {
+  grid-template-columns: repeat(3, 3px);
+}
+
+.density i {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--dhx-muted);
+}
+
+.density button[aria-pressed='true'] {
+  background: var(--dhx-panel);
+}
+
+.density button[aria-pressed='true'] i {
+  background: var(--dhx-accent);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 80px var(--dhx-gutter);
+}
+
+.empty button {
+  color: var(--dhx-accent);
+  text-decoration: underline;
+}
+
+/* On phones the price panel lines up with the toolbar, so it cannot run off the screen. */
+@media (max-width: 760px) {
+  .toolbar {
+    position: relative;
+  }
+
+  .price {
+    position: static;
+  }
+
+  .price div {
+    top: auto;
+  }
+}
